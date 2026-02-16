@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Fitness Koçluğu</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .header {
+            background-color: #020617;
+            padding: 30px;
+            font-size: 28px;
+        }
+
+        .section {
+            padding: 40px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #22c55e;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #38bdf8;
+        }
+
+        footer {
+            background-color: #020617;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Online Fitness Koçluğu | @fluvexx
+</div>
+
+<div class="section">
+    <h2>Vücut Analizi Hesapla</h2>
+
+    <input type="number" id="boy" placeholder="Boy (cm)">
+    <br>
+    <input type="number" id="kilo" placeholder="Kilo (kg)">
+    <br>
+    <input type="number" id="yas" placeholder="Yaş">
+    <br>
+
+    <button onclick="hesapla()">Hesapla</button>
+
+    <div class="result" id="sonuc"></div>
+</div>
+
+<footer>
+    Instagram: @fluvexx
+</footer>
+
+<script>
+function hesapla(){
+
+    let boy = document.getElementById("boy").value;
+    let kilo = document.getElementById("kilo").value;
+    let yas = document.getElementById("yas").value;
+
+    let boyM = boy / 100;
+    let bmi = kilo / (boyM * boyM);
+
+    let idealKilo = (boy - 100) * 0.9;
+
+    let kalori = 10 * kilo + 6.25 * boy - 5 * yas + 5;
+
+    document.getElementById("sonuc").innerHTML =
+    "Vücut Kitle İndeksi: " + bmi.toFixed(1) + "<br>" +
+    "İdeal Kilon: " + idealKilo.toFixed(1) + " kg<br>" +
+    "Günlük Kalori İhtiyacı: " + kalori.toFixed(0) + " kcal";
+}
+</script>
+
+</body>
+</html>
